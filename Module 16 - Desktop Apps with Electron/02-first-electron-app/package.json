@@ -1,0 +1,16 @@
+{
+  "name": "16-02-first-electron-app",
+  "version": "1.0.0",
+  "description": "First Electron app — lesson 16-02",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "tsc",
+    "dev": "tsc && electron ."
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0"
+  }
+}

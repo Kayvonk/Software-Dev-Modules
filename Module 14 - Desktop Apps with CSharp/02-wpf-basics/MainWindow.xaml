@@ -1,0 +1,163 @@
+<!--
+    Module 14 - Lesson 02: WPF Basics
+    MainWindow.xaml — the main window definition
+
+    WPF uses XAML (eXtensible Application Markup Language) to declare UI.
+    XAML is XML, so every element is a .NET object and every attribute is a property.
+
+    Key concepts shown here:
+    - Window element with basic properties
+    - StackPanel for vertical stacking of controls
+    - TextBox for input
+    - Button with a Click event
+    - TextBlock for output
+    - Basic styling with FontSize, Margin, Padding
+-->
+<Window
+    x:Class="WpfBasics.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="WPF Basics — Hello World"
+    Width="420"
+    Height="340"
+    MinWidth="320"
+    MinHeight="280"
+    WindowStartupLocation="CenterScreen"
+    ResizeMode="CanResize">
+
+    <!--
+        Window.Resources: define reusable styles and resources here.
+        A Style can set multiple properties on a type of control.
+        x:Key gives the resource a name; TargetType says which control type it applies to.
+    -->
+    <Window.Resources>
+
+        <!-- Shared button style: bigger font, consistent padding -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="FontSize"   Value="14"/>
+            <Setter Property="Padding"    Value="16,6"/>
+            <Setter Property="Margin"     Value="0,0,8,0"/>
+            <Setter Property="Cursor"     Value="Hand"/>
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <!-- Trigger: change appearance on mouse-over -->
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#005A9E"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="FontSize"   Value="14"/>
+            <Setter Property="Padding"    Value="16,6"/>
+            <Setter Property="Cursor"     Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!--
+        The root layout panel.
+        DockPanel lets the top/bottom/left/right regions be reserved,
+        with the remaining area filled by the last child.
+    -->
+    <DockPanel>
+
+        <!-- Header bar docked to the top -->
+        <Border
+            DockPanel.Dock="Top"
+            Background="#0078D4"
+            Padding="16,10">
+            <TextBlock
+                Text="WPF Hello World Demo"
+                FontSize="18"
+                FontWeight="SemiBold"
+                Foreground="White"/>
+        </Border>
+
+        <!-- Status bar docked to the bottom -->
+        <StatusBar DockPanel.Dock="Bottom" Background="#F0F0F0">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Ready" FontSize="11" Foreground="Gray"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!--
+            Main content area — fills the remaining space.
+            StackPanel stacks its children vertically by default.
+        -->
+        <StackPanel Margin="24,20,24,20" VerticalAlignment="Center">
+
+            <!-- Instruction label -->
+            <TextBlock
+                Text="Enter your name:"
+                FontSize="13"
+                Foreground="#333333"
+                Margin="0,0,0,6"/>
+
+            <!--
+                TextBox — the input control.
+                x:Name gives it a name so code-behind can access it.
+                VerticalContentAlignment centers text vertically within the box.
+            -->
+            <TextBox
+                x:Name="NameTextBox"
+                FontSize="14"
+                Height="36"
+                Padding="8,4"
+                VerticalContentAlignment="Center"
+                MaxLength="50"
+                KeyDown="NameTextBox_KeyDown"
+                Margin="0,0,0,12"/>
+
+            <!--
+                Button row — horizontal stack using WrapPanel or Grid.
+                Here we use a StackPanel with Horizontal orientation.
+            -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <Button
+                    x:Name="GreetButton"
+                    Content="Greet"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="GreetButton_Click"/>
+
+                <Button
+                    x:Name="ClearButton"
+                    Content="Clear"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="ClearButton_Click"/>
+            </StackPanel>
+
+            <!--
+                Output area — a Border containing a TextBlock.
+                The Border provides the visual container (background, border, padding).
+                TextBlock is for displaying text (read-only).
+            -->
+            <Border
+                Background="#F5F9FF"
+                BorderBrush="#CCE0F5"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16,20"
+                MinHeight="60">
+                <TextBlock
+                    x:Name="GreetingOutput"
+                    Text="Your greeting will appear here."
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="#0078D4"
+                    TextWrapping="Wrap"
+                    TextAlignment="Center"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+            </Border>
+
+        </StackPanel>
+
+    </DockPanel>
+
+</Window>

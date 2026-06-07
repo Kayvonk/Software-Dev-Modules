@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Editor</title>
+  <style>
+    :root {
+      --color-primary: #55a0aa;
+      --color-bg-dark: #333;
+      --color-bg-light: #bbb;
+      --color-hover: #cc0eee;
+      --color-footer: #222;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--color-bg-dark);
+      color: #fff;
+    }
+
+    /* Navigation */
+    nav {
+      height: 4rem;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      flex-shrink: 0;
+      -webkit-app-region: drag;
+    }
+
+    .nav-title { font-size: 1.1rem; font-weight: 700; }
+
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      -webkit-app-region: no-drag;
+    }
+
+    button {
+      padding: 0.4rem 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-primary { background: #fff; color: var(--color-primary); }
+    .btn-primary:hover { background: var(--color-hover); color: #fff; }
+
+    .btn-secondary { background: rgba(255,255,255,0.2); color: #fff; }
+    .btn-secondary:hover { background: var(--color-hover); }
+
+    /* Main */
+    main {
+      flex: 1;
+      background: var(--color-bg-light);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .file-path-bar {
+      padding: 0.4rem 1rem;
+      background: #a8a8a8;
+      font-size: 0.8rem;
+      color: #444;
+      font-family: "Courier New", monospace;
+      border-bottom: 1px solid #999;
+      flex-shrink: 0;
+    }
+
+    #editor {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      padding: 1rem;
+      background: #f8f8f8;
+      color: #222;
+    }
+
+    /* Status bar */
+    .status-bar {
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      background: #a0a0a0;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .status-success { background: #a0c8a8; }
+    .status-error   { background: #c8a0a0; }
+
+    /* Footer */
+    footer {
+      height: 5rem;
+      background: var(--color-footer);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: #888;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-title">&#128196; IPC File Editor</span>
+    <div class="toolbar">
+      <button class="btn-primary" id="open-btn">Open File</button>
+      <button class="btn-secondary" id="save-btn">Save</button>
+      <button class="btn-secondary" id="save-as-btn">Save As</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="file-path-bar">
+      <span id="file-path">No file open</span>
+    </div>
+
+    <textarea
+      id="editor"
+      placeholder="Open a file to edit, or start typing to create a new one..."
+      spellcheck="false"
+    ></textarea>
+
+    <div class="status-bar status-info" id="status-bar">
+      <span>Ready</span>
+      <span id="char-count">0 chars | 1 line</span>
+    </div>
+  </main>
+
+  <footer>
+    <span>IPC Communication Demo — Lesson 16-03</span>
+    <span id="version-info">Loading version info...</span>
+  </footer>
+
+  <script src="dist/renderer.js"></script>
+</body>
+</html>

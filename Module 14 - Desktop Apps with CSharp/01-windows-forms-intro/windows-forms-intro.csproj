@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Windows desktop target — WinForms requires the Windows platform -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+
+    <!-- Enable Windows Forms -->
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- GUI application — suppresses the console window -->
+    <OutputType>WinExe</OutputType>
+
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <AssemblyName>WindowsFormsIntro</AssemblyName>
+    <RootNamespace>WindowsFormsIntro</RootNamespace>
+
+    <!-- Optional: embed app icon -->
+    <!-- <ApplicationIcon>app.ico</ApplicationIcon> -->
+
+    <!-- Application manifest — sets DPI awareness for sharp rendering on HiDPI screens -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+</Project>

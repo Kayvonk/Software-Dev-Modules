@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src http://localhost:8000 ws://localhost:8000; script-src 'self'">
+  <title>ChatApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <div class="auth-box">
+      <h1>ChatApp</h1>
+      <div id="auth-error" class="error-msg hidden"></div>
+      <input type="email" id="email" placeholder="Email" autocomplete="email">
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+      <button id="login-btn">Log In</button>
+      <button id="show-register-btn" class="secondary">Create Account</button>
+
+      <div id="register-fields" class="hidden">
+        <input type="text" id="username" placeholder="Username">
+        <button id="register-btn">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Chat Screen -->
+  <div id="app-screen" class="hidden">
+    <nav id="sidebar">
+      <div id="sidebar-header">
+        <span id="logged-in-user"></span>
+        <button id="logout-btn" title="Log out">✕</button>
+      </div>
+      <div id="channel-list-header">CHANNELS</div>
+      <ul id="channel-list"></ul>
+    </nav>
+
+    <main id="chat-area">
+      <div id="channel-header">
+        <span id="current-channel-name">Select a channel</span>
+      </div>
+      <div id="messages"></div>
+      <div id="input-area">
+        <input type="text" id="message-input" placeholder="Message..." disabled>
+        <button id="send-btn" disabled>Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../dist/renderer/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Content Security Policy: restricts what resources the page can load -->
+  <!-- default-src 'self': only allow content from the app itself -->
+  <!-- script-src 'self': only allow scripts from the app -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First Electron App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="nav-logo">&#9889;</span>
+      My First Electron App
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link">Home</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Settings</a>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main">
+    <div class="content">
+
+      <h1 class="title">Welcome to Electron</h1>
+      <p class="subtitle">
+        You are running a desktop application built with web technologies.
+      </p>
+
+      <div class="card-grid">
+        <!-- Node.js Version Card -->
+        <div class="card">
+          <div class="card-icon">&#128200;</div>
+          <h2 class="card-title">Node.js Version</h2>
+          <p class="card-value" id="node-version">Loading...</p>
+          <p class="card-desc">The Node.js runtime powering the main process</p>
+        </div>
+
+        <!-- Electron Version Card -->
+        <div class="card">
+          <div class="card-icon">&#9889;</div>
+          <h2 class="card-title">Electron Version</h2>
+          <p class="card-value" id="electron-version">Loading...</p>
+          <p class="card-desc">The Electron framework version</p>
+        </div>
+
+        <!-- Chrome Version Card -->
+        <div class="card">
+          <div class="card-icon">&#127760;</div>
+          <h2 class="card-title">Chromium Version</h2>
+          <p class="card-value" id="chrome-version">Loading...</p>
+          <p class="card-desc">The Chromium engine rendering this UI</p>
+        </div>
+
+        <!-- Platform Card -->
+        <div class="card">
+          <div class="card-icon">&#128187;</div>
+          <h2 class="card-title">Platform</h2>
+          <p class="card-value" id="platform">Loading...</p>
+          <p class="card-desc">The operating system this app is running on</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>How This Works</h3>
+        <p>
+          This page runs in the <strong>renderer process</strong> (Chromium). The version
+          information above was fetched from the <strong>main process</strong> (Node.js)
+          via a preload script and the contextBridge API — the secure bridge between
+          the two worlds.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>Built with Electron &amp; TypeScript</span>
+      <span class="footer-separator">|</span>
+      <span id="footer-time">Loading time...</span>
+    </div>
+  </footer>
+
+  <!-- renderer.js is compiled from renderer.ts by tsc -->
+  <script src="renderer.js"></script>
+
+</body>
+</html>

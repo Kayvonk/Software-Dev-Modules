@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      IsTestProject tells the SDK this is a test project.
+      This enables dotnet test to discover and run tests.
+    -->
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- xUnit — the test framework -->
+    <PackageReference Include="xunit" Version="2.6.0" />
+
+    <!-- Allows Visual Studio / VS Code to discover and run xUnit tests -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+
+    <!-- Required by dotnet test -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.7.2" />
+
+    <!-- Optional: prettier test output in the terminal -->
+    <PackageReference Include="Xunit.SkippableFact" Version="1.4.13" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+{
+  "name": "chatapp-client",
+  "version": "1.0.0",
+  "description": "Discord-like Electron chat client",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dev": "tsc -w"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "typescript": "^5.4.0",
+    "@types/node": "^20.12.0"
+  }
+}

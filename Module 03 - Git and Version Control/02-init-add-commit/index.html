@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Workflow Diagram</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <span class="nav-logo">Git Workflow</span>
+        <ul class="nav-links">
+          <li><a href="#diagram">Diagram</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#lifecycle">File Lifecycle</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section id="intro" class="intro-section">
+        <h1>The Git Three-Zone Workflow</h1>
+        <p class="intro-text">
+          Every change you make in Git travels through three distinct zones before
+          it becomes a permanent part of your project's history. Understanding
+          these zones is the foundation of effective Git usage.
+        </p>
+      </section>
+
+      <!-- Main workflow diagram -->
+      <section id="diagram" class="diagram-section">
+        <h2>Workflow Zones</h2>
+
+        <figure class="workflow-figure">
+          <div class="workflow-grid">
+
+            <!-- Zone 1: Working Directory -->
+            <article class="zone-card zone-working">
+              <div class="zone-icon">&#9998;</div>
+              <h3 class="zone-title">Working Directory</h3>
+              <p class="zone-subtitle">Where you edit</p>
+              <ul class="zone-details">
+                <li>Your actual project files</li>
+                <li>Changes not yet tracked</li>
+                <li>New, modified, or deleted files</li>
+                <li>Exists in your file system</li>
+              </ul>
+              <div class="zone-status">
+                <span class="status-badge status-untracked">Untracked</span>
+                <span class="status-badge status-modified">Modified</span>
+              </div>
+            </article>
+
+            <!-- Arrow 1 -->
+            <div class="arrow-column">
+              <div class="arrow-box">
+                <div class="arrow-label">Stage changes</div>
+                <div class="arrow-command"><code>git add</code></div>
+                <div class="arrow-graphic">&#10140;</div>
+                <div class="arrow-back">
+                  <code>git restore --staged</code>
+                  <div class="arrow-back-graphic">&#10094;</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 2: Staging Area -->
+            <article class="zone-card zone-staging">
+              <div class="zone-icon">&#9989;</div>
+              <h3 class="zone-title">Staging Area</h3>
+              <p class="zone-subtitle">Where you prepare</p>
+              <ul class="zone-details">
+                <li>Also called the "index"</li>
+                <li>Curated set of changes</li>
+                <li>Ready to be committed</li>
+                <li>Stored in <code>.git/index</code></li>
+              </ul>
+              <div class="zone-status">
+                <span class="status-badge status-staged">Staged</span>
+              </div>
+            </article>
+
+            <!-- Arrow 2 -->
+            <div class="arrow-column">
+              <div class="arrow-box">
+                <div class="arrow-label">Save snapshot</div>
+                <div class="arrow-command"><code>git commit</code></div>
+                <div class="arrow-graphic">&#10140;</div>
+                <div class="arrow-back">
+                  <code>git checkout</code>
+                  <div class="arrow-back-graphic">&#10094;</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 3: Local Repository -->
+            <article class="zone-card zone-repo">
+              <div class="zone-icon">&#128190;</div>
+              <h3 class="zone-title">Local Repository</h3>
+              <p class="zone-subtitle">Where history lives</p>
+              <ul class="zone-details">
+                <li>Permanent commit history</li>
+                <li>Every commit has a SHA hash</li>
+                <li>Author, date, and message</li>
+                <li>Stored in <code>.git/objects/</code></li>
+              </ul>
+              <div class="zone-status">
+                <span class="status-badge status-committed">Committed</span>
+              </div>
+            </article>
+
+            <!-- Arrow 3 -->
+            <div class="arrow-column">
+              <div class="arrow-box">
+                <div class="arrow-label">Share work</div>
+                <div class="arrow-command"><code>git push</code></div>
+                <div class="arrow-graphic">&#10140;</div>
+                <div class="arrow-back">
+                  <code>git pull / fetch</code>
+                  <div class="arrow-back-graphic">&#10094;</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 4: Remote Repository -->
+            <article class="zone-card zone-remote">
+              <div class="zone-icon">&#9729;</div>
+              <h3 class="zone-title">Remote Repository</h3>
+              <p class="zone-subtitle">Where teams share</p>
+              <ul class="zone-details">
+                <li>Hosted on GitHub, GitLab, etc.</li>
+                <li>Full copy of history</li>
+                <li>Central collaboration point</li>
+                <li>Backup and deployment source</li>
+              </ul>
+              <div class="zone-status">
+                <span class="status-badge status-remote">Remote</span>
+              </div>
+            </article>
+
+          </div>
+          <figcaption class="diagram-caption">
+            The four zones of a Git workflow: from local editing to remote collaboration.
+            Each arrow shows the command to move forward; each reverse arrow shows how to go back.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Commands Reference -->
+      <section id="commands" class="commands-section">
+        <h2>Essential Commands</h2>
+        <div class="commands-grid">
+
+          <aside class="command-group">
+            <h3>Setup</h3>
+            <dl class="command-list">
+              <dt><code>git init</code></dt>
+              <dd>Create a new local repository</dd>
+              <dt><code>git clone &lt;url&gt;</code></dt>
+              <dd>Copy a remote repo locally</dd>
+              <dt><code>git config --global user.name</code></dt>
+              <dd>Set your identity for commits</dd>
+            </dl>
+          </aside>
+
+          <aside class="command-group">
+            <h3>Stage &amp; Commit</h3>
+            <dl class="command-list">
+              <dt><code>git status</code></dt>
+              <dd>See what's changed</dd>
+              <dt><code>git add &lt;file&gt;</code></dt>
+              <dd>Stage specific changes</dd>
+              <dt><code>git add .</code></dt>
+              <dd>Stage all changes</dd>
+              <dt><code>git commit -m "msg"</code></dt>
+              <dd>Save staged snapshot</dd>
+              <dt><code>git diff</code></dt>
+              <dd>See unstaged changes</dd>
+            </dl>
+          </aside>
+
+          <aside class="command-group">
+            <h3>History</h3>
+            <dl class="command-list">
+              <dt><code>git log</code></dt>
+              <dd>View commit history</dd>
+              <dt><code>git log --oneline</code></dt>
+              <dd>Compact history view</dd>
+              <dt><code>git show &lt;hash&gt;</code></dt>
+              <dd>Inspect a specific commit</dd>
+              <dt><code>git blame &lt;file&gt;</code></dt>
+              <dd>See who wrote each line</dd>
+            </dl>
+          </aside>
+
+          <aside class="command-group">
+            <h3>Remote</h3>
+            <dl class="command-list">
+              <dt><code>git remote add origin</code></dt>
+              <dd>Connect to a remote</dd>
+              <dt><code>git push</code></dt>
+              <dd>Send commits to remote</dd>
+              <dt><code>git pull</code></dt>
+              <dd>Fetch + merge from remote</dd>
+              <dt><code>git fetch</code></dt>
+              <dd>Fetch without merging</dd>
+            </dl>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- File Lifecycle -->
+      <section id="lifecycle" class="lifecycle-section">
+        <h2>File Lifecycle in Git</h2>
+
+        <figure class="lifecycle-figure">
+          <div class="lifecycle-flow">
+
+            <div class="lifecycle-step">
+              <div class="lifecycle-dot dot-untracked"></div>
+              <div class="lifecycle-label">Untracked</div>
+              <div class="lifecycle-desc">New file, Git doesn't know about it yet</div>
+            </div>
+
+            <div class="lifecycle-arrow">
+              <span class="lifecycle-cmd">git add</span>
+              <span class="lifecycle-chevron">&#10140;</span>
+            </div>
+
+            <div class="lifecycle-step">
+              <div class="lifecycle-dot dot-staged"></div>
+              <div class="lifecycle-label">Staged</div>
+              <div class="lifecycle-desc">Queued for next commit</div>
+            </div>
+
+            <div class="lifecycle-arrow">
+              <span class="lifecycle-cmd">git commit</span>
+              <span class="lifecycle-chevron">&#10140;</span>
+            </div>
+
+            <div class="lifecycle-step">
+              <div class="lifecycle-dot dot-committed"></div>
+              <div class="lifecycle-label">Committed (Unmodified)</div>
+              <div class="lifecycle-desc">Saved in history, matches last commit</div>
+            </div>
+
+            <div class="lifecycle-arrow">
+              <span class="lifecycle-cmd">edit file</span>
+              <span class="lifecycle-chevron">&#10140;</span>
+            </div>
+
+            <div class="lifecycle-step">
+              <div class="lifecycle-dot dot-modified"></div>
+              <div class="lifecycle-label">Modified</div>
+              <div class="lifecycle-desc">Changed since last commit, not yet staged</div>
+            </div>
+
+          </div>
+
+          <div class="lifecycle-loop-note">
+            &#8635; After modifying, use <code>git add</code> again to re-stage and then <code>git commit</code> to save the update.
+          </div>
+
+          <figcaption class="diagram-caption">
+            The lifecycle of a single file as it moves through Git's tracking states.
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span class="footer-module">Module 03 &mdash; Git and Version Control</span>
+        <span class="footer-lesson">Lesson 02: Init, Add, and Commit</span>
+        <span class="footer-tip">Tip: Run <code>git status</code> constantly &mdash; it always tells you what to do next.</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target .NET 8 LTS — the current long-term support release -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- Enable top-level statements (default in .NET 6+, listed here for clarity) -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Enable nullable reference type analysis — the compiler will warn on potential nulls -->
+    <Nullable>enable</Nullable>
+
+    <!-- Treat nullable warnings as errors in production projects (optional but recommended) -->
+    <!-- <TreatWarningsAsErrors>true</TreatWarningsAsErrors> -->
+
+    <OutputType>Exe</OutputType>
+    <AssemblyName>HelloWorld</AssemblyName>
+    <RootNamespace>HelloWorld</RootNamespace>
+  </PropertyGroup>
+
+</Project>
